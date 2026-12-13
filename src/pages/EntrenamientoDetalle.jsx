@@ -6,6 +6,7 @@ import BotonLink from "../components/BotonLink";
 import ErrorCarga from "../components/ErrorCarga";
 import EjercicioCard from "../components/EjercicioCard";
 import clockIcon from "../assets/img/clock.svg";
+import fireIcon from "../assets/img/fire.svg";
 import calcularTotalCalorias from "../util/totalCalorias";
 
 function EntrenamientoDetalle() {
@@ -111,8 +112,9 @@ function EntrenamientoDetalle() {
                             <p className="text-gray-700">
                                 Al completar todos los ejercicios de esta rutina quemarás aproximadamente:
                             </p>
-                            <p data-cy="calorias-totales" className="shrink-0 text-2xl font-bold text-gray-900">
-                                {totalCalorias} kcal
+                            <p data-cy="calorias-totales" className="inline-flex shrink-0 items-center gap-2 text-2xl font-bold text-gray-900">
+                                <img src={fireIcon} alt="" className="h-6 w-6" aria-hidden="true" />
+                                <span>{totalCalorias} kcal</span>
                             </p>
                         </div>
                     </div>
