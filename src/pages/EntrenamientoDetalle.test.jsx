@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
-import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
+import { ApolloClient, ApolloLink, HttpLink, InMemoryCache } from '@apollo/client'
 import { ApolloProvider } from '@apollo/client/react'
 import EntrenamientoDetalle from './EntrenamientoDetalle.jsx'
 import { GRAPHQL_ENDPOINT } from '../graphql/endpoint.js'
@@ -12,21 +12,28 @@ import calcularTotalCalorias from '../util/totalCalorias.js'
 const clientesActivos = []
 
 function renderEntrenamientoDetalle(initialEntry = '/entrenamientos/1') {
+    const requests = []
     const client = new ApolloClient({
-        link: new HttpLink({ uri: GRAPHQL_ENDPOINT }),
+        link: new ApolloLink((operation, forward) => {
+            requests.push(operation.variables)
+            return forward(operation)
+        }).concat(new HttpLink({ uri: GRAPHQL_ENDPOINT })),
         cache: new InMemoryCache({ addTypename: false }),
     })
     clientesActivos.push(client)
 
-    return render(
-        <ApolloProvider client={client}>
-            <MemoryRouter initialEntries={[initialEntry]}>
-                <Routes>
-                    <Route path="/entrenamientos/:id" element={<EntrenamientoDetalle />} />
-                </Routes>
-            </MemoryRouter>
-        </ApolloProvider>
-    )
+    return {
+        ...render(
+            <ApolloProvider client={client}>
+                <MemoryRouter initialEntries={[initialEntry]}>
+                    <Routes>
+                        <Route path="/entrenamientos/:id" element={<EntrenamientoDetalle />} />
+                    </Routes>
+                </MemoryRouter>
+            </ApolloProvider>
+        ),
+        requests,
+    }
 }
 
 afterEach(() => {
@@ -175,5 +182,24 @@ describe('EntrenamientoDetalle', () => {
             )
         ).toBeInTheDocument()
         expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    })
+
+    test('realiza una sola consulta al reintentar después de un error GraphQL', async () => {
+        const user = userEvent.setup()
+        const entrenamientoEsperado = entrenamientosJson.find((item) => item.id === 1)
+        const { requests } = renderEntrenamientoDetalle('/entrenamientos/1?error=graphql')
+
+        expect(await screen.findByRole('alert', {}, { timeout: 3000 })).toBeInTheDocument()
+
+        await user.click(screen.getByRole('button', { name: 'Volver a cargar' }))
+
+        expect(
+            await screen.findByRole(
+                'heading',
+                { level: 1, name: entrenamientoEsperado.titulo },
+                { timeout: 3000 }
+            )
+        ).toBeInTheDocument()
+        expect(requests.filter(({ simularError }) => !simularError)).toHaveLength(1)
     })
 })

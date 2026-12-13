@@ -29,7 +29,9 @@ function EntrenamientoDetalle() {
                 <button
                     onClick={() => {
                         setSearchParams({});
-                        refetch({ id, simularError: false });
+                        if (!simularError) {
+                            refetch({ id, simularError: false });
+                        }
                     }}
                     disabled={loading}
                     className="inline-flex items-center rounded bg-gray-200 px-3 py-2 text-gray-900 font-semibold hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
@@ -101,7 +103,7 @@ function EntrenamientoDetalle() {
                     </div>
 
                     <div
-                        cy-data="calorias-totales-card"
+                        data-cy="calorias-totales-card"
                         className="my-6 flex flex-col gap-2 rounded-xl border-2 border-gray-800 bg-gray-100 p-6 text-start"
                     >
                         <h2>Resumen del entrenamiento</h2>
@@ -109,7 +111,7 @@ function EntrenamientoDetalle() {
                             <p className="text-gray-700">
                                 Al completar todos los ejercicios de esta rutina quemarás aproximadamente:
                             </p>
-                            <p cy-data="calorias-totales" className="shrink-0 text-2xl font-bold text-gray-900">
+                            <p data-cy="calorias-totales" className="shrink-0 text-2xl font-bold text-gray-900">
                                 {totalCalorias} kcal
                             </p>
                         </div>

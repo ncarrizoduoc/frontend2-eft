@@ -1,13 +1,13 @@
 describe('Entrenamientos', () => {
-    const entrenamientoCards = '[cy-data="entrenamiento-card"]'
-    const entrenamientoCategoria = '[cy-data="entrenamiento-categoria"]'
-    const entrenamientoTitulo = '[cy-data="entrenamiento-titulo"]'
-    const entrenamientoDuracion = '[cy-data="entrenamiento-duracion"]'
-    const enlaceEntrenamientoDetalle = '[cy-data="enlace-entrenamiento-detalle"]'
-    const ejercicioCards = '[cy-data="ejercicio-card"]'
-    const ejercicioNombre = '[cy-data="ejercicio-nombre"]'
-    const caloriasTotales = '[cy-data="calorias-totales"]'
-    const inicioTitulo = '[cy-data="inicio-titulo"]'
+    const entrenamientoCards = '[data-cy="entrenamiento-card"]'
+    const entrenamientoCategoria = '[data-cy="entrenamiento-categoria"]'
+    const entrenamientoTitulo = '[data-cy="entrenamiento-titulo"]'
+    const entrenamientoDuracion = '[data-cy="entrenamiento-duracion"]'
+    const enlaceEntrenamientoDetalle = '[data-cy="enlace-entrenamiento-detalle"]'
+    const ejercicioCards = '[data-cy="ejercicio-card"]'
+    const ejercicioNombre = '[data-cy="ejercicio-nombre"]'
+    const caloriasTotales = '[data-cy="calorias-totales"]'
+    const inicioTitulo = '[data-cy="inicio-titulo"]'
 
     it('carga las tarjetas de entrenamientos', () => {
         cy.visit('/entrenamientos')

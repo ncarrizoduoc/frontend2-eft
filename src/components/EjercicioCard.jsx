@@ -3,7 +3,7 @@ function EjercicioCard({ ejercicio }) {
 
     return (
         <div
-            cy-data="ejercicio-card"
+            data-cy="ejercicio-card"
             className="w-full max-w-sm overflow-hidden rounded-lg border-2 border-gray-400 lg:flex lg:max-w-full"
         >
             <img
@@ -13,7 +13,7 @@ function EjercicioCard({ ejercicio }) {
             />
             <div className="flex flex-col justify-between p-4 text-start leading-normal">
                 <div className="mb-4">
-                    <p cy-data="ejercicio-nombre" className="mb-2 text-xl font-bold text-gray-900">
+                    <p data-cy="ejercicio-nombre" className="mb-2 text-xl font-bold text-gray-900">
                         {nombre}
                     </p>
                     <p className="text-base text-gray-700">

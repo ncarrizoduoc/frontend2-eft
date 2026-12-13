@@ -6,7 +6,7 @@ function EntrenamientoCard({ entrenamiento }) {
 
     return (
         <div
-            cy-data="entrenamiento-card"
+            data-cy="entrenamiento-card"
             className="flex h-full w-full max-w-sm flex-col overflow-hidden rounded-lg border-2 border-gray-300 shadow-lg"
         >
             <img
@@ -17,16 +17,16 @@ function EntrenamientoCard({ entrenamiento }) {
             <div className="flex flex-1 flex-col px-6 pb-4">
                 <div className="py-4 text-start">
                     <span
-                        cy-data="entrenamiento-categoria"
+                        data-cy="entrenamiento-categoria"
                         className="mb-2 inline-block rounded-full bg-gray-200 px-3 py-1 text-sm font-semibold capitalize text-gray-700"
                     >
                         {categoria}
                     </span>
-                    <p cy-data="entrenamiento-titulo" className="mb-3 text-2xl font-bold text-gray-900">
+                    <p data-cy="entrenamiento-titulo" className="mb-3 text-2xl font-bold text-gray-900">
                         {titulo}
                     </p>
                     <p
-                        cy-data="entrenamiento-duracion"
+                        data-cy="entrenamiento-duracion"
                         className="flex items-center gap-2 text-start text-gray-700"
                     >
                         <img src={clockIcon} alt="" className="h-5 w-5" aria-hidden="true" />
@@ -36,7 +36,7 @@ function EntrenamientoCard({ entrenamiento }) {
                 <Link
                     to={`/entrenamientos/${id}`}
                     className="mt-auto block w-fit rounded bg-gray-700 px-4 py-2 text-center font-bold text-white hover:bg-black"
-                    cy-data="enlace-entrenamiento-detalle"
+                    data-cy="enlace-entrenamiento-detalle"
                 >
                     Más información
                 </Link>

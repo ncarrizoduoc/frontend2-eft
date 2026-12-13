@@ -57,7 +57,7 @@ describe('Entrenamientos', () => {
 
         entrenamientosJson.forEach((entrenamiento, index) => {
             const tituloElemento = screen.getByText(entrenamiento.titulo)
-            const card = tituloElemento.closest('[cy-data="entrenamiento-card"]')
+            const card = tituloElemento.closest('[data-cy="entrenamiento-card"]')
 
             expect(card).toBeInTheDocument()
             expect(within(card).getByText(entrenamiento.categoria)).toBeInTheDocument()
