@@ -18,7 +18,12 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/test/**', 'src/**/*.test.{js,jsx}'],
-      reporter: ['text', 'html']
+      reporter: ['text', 'html'],
+      thresholds: {
+        lines: 90,
+        statements: 90,
+        functions: 90
+      }
     }
   }
 })
