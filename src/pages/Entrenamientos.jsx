@@ -3,38 +3,7 @@ import EntrenamientoCard from "../components/EntrenamientoCard"
 import ErrorCarga from "../components/ErrorCarga"
 import Spinner from "../components/Spinner";
 import BotonLink from "../components/BotonLink";
-
-async function getEntrenamientos(tipoError = "", signal) {
-    const endpoint = tipoError
-        ? `/api/entrenamientos?error=${encodeURIComponent(tipoError)}`
-        : "/api/entrenamientos";
-
-    try {
-        const respuesta = await fetch(endpoint, { signal });
-
-        if (!respuesta.ok) {
-            if (respuesta.status === 404) {
-                throw new Error("No se han encontrado entrenamientos");
-            }
-
-            if (respuesta.status === 500) {
-                throw new Error("El servidor no responde");
-            }
-
-            throw new Error("Error desconocido");
-        }
-
-        return await respuesta.json();
-    } catch (error) {
-        if (error instanceof TypeError) {
-            throw new Error("Error al cargar entrenamientos, intente más tarde.", {
-                cause: error,
-            });
-        }
-
-        throw error;
-    }
-}
+import { getEntrenamientos } from "../services/entrenamientosService";
 
 
 function Entrenamientos() {
@@ -45,14 +14,11 @@ function Entrenamientos() {
 
     const controllerRef = useRef(null);
 
-    const cargarEntrenamientos = useCallback((tipoError = "") => {
+    const ejecutarCarga = useCallback((tipoError = "") => {
         controllerRef.current?.abort();
 
         const controller = new AbortController();
         controllerRef.current = controller;
-
-        setCargando(true);
-        setError("");
 
         getEntrenamientos(tipoError, controller.signal)
             .then((data) => {
@@ -75,14 +41,20 @@ function Entrenamientos() {
             });
     }, []);
 
+    const cargarEntrenamientos = useCallback((tipoError = "") => {
+        setCargando(true);
+        setError("");
+        ejecutarCarga(tipoError);
+    }, [ejecutarCarga]);
+
     useEffect(() => {
-        cargarEntrenamientos();
+        ejecutarCarga();
 
         return () => {
             controllerRef.current?.abort();
             controllerRef.current = null;
         };
-    }, [cargarEntrenamientos]);
+    }, [ejecutarCarga]);
 
     return (
         <>
