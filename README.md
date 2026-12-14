@@ -14,7 +14,7 @@ Para ejecutar el proyecto se puede acceder al sitio publicado en GitHub Pages us
 
 ``https://ncarrizoduoc.github.io/frontend2-semana8/``
 
-También se pueden descargar los archivos para ser ejecutados de forma local (es importante instalar las dependencias con ``npm install``e inicializar MSW para simular las llamadas REST)
+También se pueden descargar los archivos para ser ejecutados de forma local (es importante instalar las dependencias con ``npm install``e inicializar MSW con ``npx msw init public/ --save`` para simular las llamadas REST)
 
 Para ejecutar las pruebas, se pueden usar los siguientes comandos, definidos en **package.json**:
 - ``npm run test:coverage`` -> Ejecuta las pruebas unitarias con Vitest y genera el informe de cobertura.
