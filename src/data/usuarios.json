@@ -1,0 +1,27 @@
+[
+    {
+        "rut": "11.111.111-1",
+        "nombre": "Ana López",
+        "email": "ana.lopez@example.com"
+    },
+    {
+        "rut": "22.222.222-2",
+        "nombre": "Juan Pérez",
+        "email": "juan.perez@example.com"
+    },
+    {
+        "rut": "33.333.333-3",
+        "nombre": "María González",
+        "email": "maria.gonzalez@example.com"
+    },
+    {
+        "rut": "44.444.444-4",
+        "nombre": "Carlos Muñoz",
+        "email": "carlos.munoz@example.com"
+    },
+    {
+        "rut": "55.555.555-5",
+        "nombre": "Camila Rojas",
+        "email": "camila.rojas@example.com"
+    }
+]

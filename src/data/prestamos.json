@@ -1,0 +1,107 @@
+[
+    {
+        "id" : 1,
+        "rutUsuario" : "11.111.111-1",
+        "isbnLibro" : "9783176492058",
+        "fechaPrestamo" : "2024-06-01",
+        "fechaDevolucion" : "2024-06-15"
+    },
+    {
+        "id" : 2,
+        "rutUsuario" : "11.111.111-1",
+        "isbnLibro" : "9784829103745",
+        "fechaPrestamo" : "2024-06-03",
+        "fechaDevolucion" : "2024-06-17"
+    },
+    {
+        "id" : 3,
+        "rutUsuario" : "11.111.111-1",
+        "isbnLibro" : "9782648519307",
+        "fechaPrestamo" : "2024-06-05",
+        "fechaDevolucion" : "2024-06-19"
+    },
+    {
+        "id" : 4,
+        "rutUsuario" : "11.111.111-1",
+        "isbnLibro" : "9789043628157",
+        "fechaPrestamo" : "2024-06-07",
+        "fechaDevolucion" : "2024-06-21"
+    },
+    {
+        "id" : 5,
+        "rutUsuario" : "11.111.111-1",
+        "isbnLibro" : "9785274918304",
+        "fechaPrestamo" : "2024-06-10",
+        "fechaDevolucion" : "2024-06-24"
+    },
+    {
+        "id" : 6,
+        "rutUsuario" : "11.111.111-1",
+        "isbnLibro" : "9783860154927",
+        "fechaPrestamo" : "2024-06-12",
+        "fechaDevolucion" : "2024-06-26"
+    },
+    {
+        "id" : 7,
+        "rutUsuario" : "22.222.222-2",
+        "isbnLibro" : "9784829103745",
+        "fechaPrestamo" : "2024-06-02",
+        "fechaDevolucion" : "2024-06-16"
+    },
+    {
+        "id" : 8,
+        "rutUsuario" : "22.222.222-2",
+        "isbnLibro" : "9785910384726",
+        "fechaPrestamo" : "2024-06-04",
+        "fechaDevolucion" : "2024-06-18"
+    },
+    {
+        "id" : 9,
+        "rutUsuario" : "22.222.222-2",
+        "isbnLibro" : "9788402751639",
+        "fechaPrestamo" : "2024-06-08",
+        "fechaDevolucion" : "2024-06-22"
+    },
+    {
+        "id" : 10,
+        "rutUsuario" : "22.222.222-2",
+        "isbnLibro" : "9789043628157",
+        "fechaPrestamo" : "2024-06-11",
+        "fechaDevolucion" : "2024-06-25"
+    },
+    {
+        "id" : 11,
+        "rutUsuario" : "33.333.333-3",
+        "isbnLibro" : "9787391048261",
+        "fechaPrestamo" : "2024-06-03",
+        "fechaDevolucion" : "2024-06-17"
+    },
+    {
+        "id" : 12,
+        "rutUsuario" : "33.333.333-3",
+        "isbnLibro" : "9786529810473",
+        "fechaPrestamo" : "2024-06-06",
+        "fechaDevolucion" : "2024-06-20"
+    },
+    {
+        "id" : 13,
+        "rutUsuario" : "33.333.333-3",
+        "isbnLibro" : "9781487205963",
+        "fechaPrestamo" : "2024-06-09",
+        "fechaDevolucion" : "2024-06-23"
+    },
+    {
+        "id" : 14,
+        "rutUsuario" : "44.444.444-4",
+        "isbnLibro" : "9785274918304",
+        "fechaPrestamo" : "2024-06-05",
+        "fechaDevolucion" : "2024-06-19"
+    },
+    {
+        "id" : 15,
+        "rutUsuario" : "44.444.444-4",
+        "isbnLibro" : "9787195402683",
+        "fechaPrestamo" : "2024-06-13",
+        "fechaDevolucion" : "2024-06-27"
+    }
+]

@@ -1,0 +1,128 @@
+[
+    {
+        "genero" : "Fantasía y Ciencia Ficción",
+        "img" : "https://picsum.photos/seed/fantasiaysf/400/400",
+        "productos" : [
+            {
+                "isbn" : "9784829103745",
+                "nombre" : "Crónicas Marcianas",
+                "autor" : "Ray Bradbury",
+                "url" : "https://picsum.photos/seed/cronicasmarcianas/300/300",
+                "stock" : 25,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            },
+            {
+                "isbn" : "9787391048261",
+                "nombre" : "Yo, Robot",
+                "autor" : "Isaac Asimov",
+                "url" : "https://picsum.photos/seed/yorobot/300/300",
+                "stock" : 15,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            },
+            {
+                "isbn" : "9782648519307",
+                "nombre" : "El Nombre del Viento",
+                "autor" : "Patrick Rothfuss",
+                "url" : "https://picsum.photos/seed/elnombredelviento/300/300",
+                "stock" : 24,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            }
+        ]
+    },
+    {
+        "genero" : "Clásicos",
+        "img" : "https://picsum.photos/seed/clasicos/400/400",
+        "productos" : [
+            {
+                "isbn" : "9785910384726",
+                "nombre" : "Don Quijote de la Mancha",
+                "autor" : "Miguel de Cervantes",
+                "url" : "https://picsum.photos/seed/donquijote/300/300",
+                "stock" : 15,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            },
+            {
+                "isbn" : "9788402751639",
+                "nombre" : "Mujercitas",
+                "autor" : "Lousia May Alcott",
+                "url" : "https://picsum.photos/seed/mujercitas/300/300",
+                "stock" : 10,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            },
+            {
+                "isbn" : "9783176492058",
+                "nombre" : "Las Aventuras de Pinocho",
+                "autor" : "Carlo Collodi",
+                "url" : "https://picsum.photos/seed/pinocho/300/300",
+                "stock" : 10,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            },
+            {
+                "isbn" : "9786529810473",
+                "nombre" : "100 años de soledad",
+                "autor" : "Gabriel García Márquez",
+                "url" : "https://picsum.photos/seed/soledad/300/300",
+                "stock" : 8,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            }
+        ]
+    },
+    {
+        "genero" : "Terror",
+        "img" : "https://picsum.photos/seed/terror/400/400",
+        "productos" : [
+            {
+                "isbn" : "9789043628157",
+                "nombre" : "Dracula",
+                "autor" : "Bram Stoker",
+                "url" : "https://picsum.photos/seed/dracula/300/300",
+                "stock" : 2,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            },
+            {
+                "isbn" : "9781487205963",
+                "nombre" : "La Niebla",
+                "autor" : "Stephen King",
+                "url" : "https://picsum.photos/seed/laniebla/300/300",
+                "stock" : 11,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            }
+        ]
+    },
+    {
+        "genero" : "Historia",
+        "img" : "https://picsum.photos/seed/historia/400/400",
+        "productos" : [
+            {
+                "isbn" : "9785274918304",
+                "nombre" : "Breve Historia de Chile",
+                "autor" : "Sergio Villalobos",
+                "url" : "https://picsum.photos/seed/historiachile/300/300",
+                "stock" : 3,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            }
+        ]
+    },
+    {
+        "genero" : "No ficción",
+        "img" : "https://picsum.photos/seed/noficcion/400/400",
+        "productos" : [
+            {
+                "isbn" : "9783860154927",
+                "nombre" : "Surrender",
+                "autor" : "Bono",
+                "url" : "https://picsum.photos/seed/surrender/300/300",
+                "stock" : 10,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            },
+            {
+                "isbn" : "9787195402683",
+                "nombre" : "Cómo funciona la música",
+                "autor" : "David Byrne",
+                "url" : "https://picsum.photos/seed/salmon/300/300",
+                "stock" : 5,
+                "descripcion":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempus magna justo, eu pellentesque massa sagittis in. Donec id nisi vitae nulla eleifend ultrices. Aliquam elementum ex a felis pharetra, quis interdum erat imperdiet. Nam venenatis dapibus mauris sit amet efficitur. Phasellus eget viverra libero. Integer dapibus elit sapien, pulvinar feugiat augue elementum eget. Pellentesque vitae pharetra nibh."
+            }
+        ]
+    }
+]
