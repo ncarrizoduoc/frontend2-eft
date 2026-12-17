@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/frontend2-semana8/',
+  base: '/frontend2-eft/',
 
   test: {
     environment: 'jsdom',
