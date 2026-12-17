@@ -1,19 +1,50 @@
 import { gql } from "@apollo/client";
 
-export const OBTENER_ENTRENAMIENTO = gql`
-  query ObtenerEntrenamiento($id: ID!, $simularError: Boolean = false) {
-    entrenamiento(id: $id, simularError: $simularError) {
-      id
-      titulo
-      duracion
-      categoria
-      img
+export const OBTENER_LIBRO = gql`
+  query ObtenerLibro($isbn: String!, $simularError: Boolean = false) {
+    libro(isbn: $isbn, simularError: $simularError) {
+      isbn
+      nombre
+      autor
+      genero
+      url
+      stock
       descripcion
-      ejercicios {
-        nombre
-        repeticiones
-        img
-        calorias
+      prestamos {
+        id
+        rutUsuario
+        isbnLibro
+        fechaPrestamo
+        fechaDevolucion
+        usuario {
+          rut
+          nombre
+          email
+        }
+      }
+    }
+  }
+`;
+
+export const OBTENER_USUARIO = gql`
+  query ObtenerUsuario($rut: String!, $simularError: Boolean = false) {
+    usuario(rut: $rut, simularError: $simularError) {
+      rut
+      nombre
+      email
+      prestamos {
+        id
+        rutUsuario
+        isbnLibro
+        fechaPrestamo
+        fechaDevolucion
+        libro {
+          isbn
+          nombre
+          autor
+          genero
+          url
+        }
       }
     }
   }
