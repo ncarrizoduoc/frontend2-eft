@@ -12,7 +12,7 @@ function Footer() {
                         <h4 className="mb-2 text-base font-semibold text-gray-800">Datos de contacto</h4>
                         <div>
                             <p>Teléfono: (+56) 9 9999 9999</p>
-                            <p>Correo: contacto@totalfit.cl</p>
+                            <p>Correo: contacto@lecturasparatodos.cl</p>
                         </div>
                     </section>
                     <section className="min-w-0 border-b border-gray-400 pb-4 sm:border-b-0 sm:pr-4 md:border-r">
@@ -22,7 +22,7 @@ function Footer() {
                         </div>
                     </section>
                     <section className="min-w-0 border-b border-gray-400 pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
-                        <h4 className="mb-2 text-base font-semibold text-gray-800">¿Necesitas asesoría presencial? ¡Visítanos!</h4>
+                        <h4 className="mb-2 text-base font-semibold text-gray-800">¡Visítanos!</h4>
                         <div className="flex flex-row gap-2">
                             <img
                                 src={location}
@@ -71,7 +71,7 @@ function Footer() {
                         </ul>
                     </section>
                 </div>
-                <p className="mt-4 italic">@TotalFit. Todos los derechos reservados</p>
+                <p className="mt-4 italic">@LecturasParaTodos. Todos los derechos reservados</p>
             </div>
         </footer>
 

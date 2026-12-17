@@ -16,7 +16,7 @@ describe('Footer', () => {
         expect(screen.getByRole('heading', { level: 4, name: 'Horario de atención' })).toBeInTheDocument()
         expect(screen.getByText('Lun a dom: 09:00 a 21:00')).toBeInTheDocument()
 
-        expect(screen.getByRole('heading', { level: 4, name: '¿Necesitas asesoría presencial? ¡Visítanos!' })).toBeInTheDocument()
+        expect(screen.getByRole('heading', { level: 4, name: '¡Visítanos!' })).toBeInTheDocument()
         expect(screen.getByRole('img', { name: 'Ícono de mapa' })).toBeInTheDocument()
         expect(screen.getByText('Av. calle 123, Providencia')).toBeInTheDocument()
 
@@ -37,6 +37,6 @@ describe('Footer', () => {
         })
 
         // Texto de derechos reservados
-        expect(screen.getByText('@TotalFit. Todos los derechos reservados')).toBeInTheDocument()
+        expect(screen.getByText('@LecturaParaTodos. Todos los derechos reservados')).toBeInTheDocument()
     })
 })
