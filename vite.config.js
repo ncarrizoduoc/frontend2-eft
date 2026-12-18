@@ -1,10 +1,20 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import tailwindcss from '@tailwindcss/vite'
+import istanbul from 'vite-plugin-istanbul'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    istanbul({
+      include: 'src/**/*',
+      exclude: ['node_modules', 'src/test/**', 'src/**/*.test.{js,jsx}'],
+      extension: ['.js', '.jsx'],
+      requireEnv: true
+    })
+  ],
   base: '/frontend2-eft/',
 
   test: {
