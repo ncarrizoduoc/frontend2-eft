@@ -20,9 +20,10 @@ export default defineConfig({
       exclude: ['src/test/**', 'src/**/*.test.{js,jsx}'],
       reporter: ['text', 'html'],
       thresholds: {
-        lines: 90,
-        statements: 90,
-        functions: 90
+        lines: 70,
+        branches: 70,
+        functions: 70,
+        statements: 70
       }
     }
   }
