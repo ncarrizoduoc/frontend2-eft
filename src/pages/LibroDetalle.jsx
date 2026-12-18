@@ -87,7 +87,7 @@ function LibroDetalle() {
                                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                                         Unidades disponibles
                                     </p>
-                                    <p className="mt-1 text-2xl font-bold text-gray-900">
+                                    <p data-cy="unidades-disponibles" className="mt-1 text-2xl font-bold text-gray-900">
                                         {unidadesDisponibles}
                                     </p>
                                 </div>
@@ -95,7 +95,7 @@ function LibroDetalle() {
                                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                                         Unidades prestadas
                                     </p>
-                                    <p className="mt-1 text-2xl font-bold text-gray-900">
+                                    <p data-cy="unidades-prestadas" className="mt-1 text-2xl font-bold text-gray-900">
                                         {unidadesPrestadas}
                                     </p>
                                 </div>
