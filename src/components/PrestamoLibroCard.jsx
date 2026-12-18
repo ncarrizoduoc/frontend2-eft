@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import BotonLink from "./BotonLink";
 
 function PrestamoLibroCard({ prestamo, libro }) {
     const datosLibro = libro ?? prestamo?.libro;
@@ -10,12 +10,11 @@ function PrestamoLibroCard({ prestamo, libro }) {
                     Préstamo #{prestamo.id}
                 </span>
                 {datosLibro?.isbn && (
-                    <Link
-                        to={`/libros/${datosLibro.isbn}`}
-                        className="rounded-full bg-black px-3 py-1 text-xs font-semibold text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                    >
-                        Ver libro
-                    </Link>
+                    <BotonLink
+                        texto="Ver libro"
+                        ruta={`/libros/${datosLibro.isbn}`}
+                        className="py-1 text-xs"
+                    />
                 )}
             </div>
 

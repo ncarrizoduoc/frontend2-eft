@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Link } from "react-router";
+import BotonLink from "../components/BotonLink";
 import UsuarioCard from "../components/UsuarioCard"
 import ErrorCarga from "../components/ErrorCarga"
 import Spinner from "../components/Spinner";
@@ -58,12 +58,7 @@ function Usuarios() {
     return (
         <section className="flex flex-col gap-6 p-6">
             <div className="flex flex-col md:flex-row gap-4 items-start">
-                <Link
-                    to="/"
-                    className="inline-flex items-center rounded bg-gray-800 px-3 py-2 text-white font-semibold hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                >
-                    Volver al inicio
-                </Link>
+                <BotonLink texto="Volver al inicio" ruta="/" />
                 <button
                     onClick={() => cargarUsuarios()}
                     disabled={cargando}

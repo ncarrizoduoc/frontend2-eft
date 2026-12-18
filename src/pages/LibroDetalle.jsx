@@ -1,6 +1,7 @@
-import { Link, useParams, useSearchParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import { OBTENER_LIBRO } from "../graphql/operaciones";
 import { useQuery } from "@apollo/client/react";
+import BotonLink from "../components/BotonLink";
 import Spinner from "../components/Spinner";
 import ErrorCarga from "../components/ErrorCarga";
 import PrestamoCard from "../components/PrestamoCard";
@@ -24,12 +25,7 @@ function LibroDetalle() {
     return (
         <section className="flex flex-col gap-6 p-6">
             <div className="flex flex-col md:flex-row gap-4 items-start">
-                <Link
-                    to="/libros"
-                    className="inline-flex items-center rounded bg-gray-800 px-3 py-2 text-white font-semibold hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                >
-                    Volver a Libros
-                </Link>
+                <BotonLink texto="Volver a Libros" ruta="/libros" />
                 <button
                     onClick={() => {
                         setSearchParams({});

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import BotonLink from './BotonLink'
 
 function UsuarioCard({ usuario }) {
 
@@ -15,12 +15,7 @@ function UsuarioCard({ usuario }) {
             </div>
 
             <div className="flex shrink-0 items-center">
-                <Link
-                    to={`/usuarios/${usuario.rut}`}
-                    className="rounded-full bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-                >
-                    Ver detalle
-                </Link>
+                <BotonLink texto="Ver detalle" ruta={`/usuarios/${usuario.rut}`} />
             </div>
         </article>
     )

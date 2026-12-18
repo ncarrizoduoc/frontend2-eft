@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import BotonLink from './BotonLink'
 
 function LibroCard({ libro }) {
 
@@ -27,9 +27,7 @@ function LibroCard({ libro }) {
                 </div>
 
                 <div className="mt-auto flex flex-col gap-2 px-4 pb-2">
-                    <Link to={`/libros/${libro.isbn}`} className="rounded-full bg-black hover:bg-gray-700 px-3 py-2 text-sm font-semibold text-white">
-                        Ver detalle
-                    </Link>
+                    <BotonLink texto="Ver detalle" ruta={`/libros/${libro.isbn}`} className="w-full" />
                 </div>
             </article>
         </div>

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import BotonLink from '../components/BotonLink'
 
 
 function Inicio() {
@@ -22,9 +22,7 @@ function Inicio() {
                             <p className="mb-3 text-gray-700">
                                 Explora el catálogo más grande de libros en Chile. Desde clásicos hasta novedades, tenemos algo para todos los gustos.
                             </p>
-                            <Link to="/libros" className="inline-flex w-fit items-center rounded bg-gray-700 px-3 py-2 text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-                                Explorar libros
-                            </Link>
+                            <BotonLink texto="Explorar libros" ruta="/libros" className="w-fit" />
                         </div>
                     </article>
                 </div>
