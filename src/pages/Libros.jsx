@@ -1,9 +1,11 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
 import LibroCard from "../components/LibroCard"
 import ErrorCarga from "../components/ErrorCarga"
 import Spinner from "../components/Spinner";
 import { getLibros } from "../services/librosService";
+import { setCategoriaFiltro, setPaginaActual } from "../store/catalogoSlice";
 
 const LIBROS_POR_PAGINA = 10;
 
@@ -24,11 +26,13 @@ function normalizarLibros(data) {
 
 function Libros() {
 
+    const dispatch = useDispatch();
+    const categoriaFiltro = useSelector((state) => state.catalogo.categoriaFiltro);
+    const paginaActual = useSelector((state) => state.catalogo.paginaActual);
+
     const [libros, setLibros] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
-    const [categoriaFiltro, setCategoriaFiltro] = useState("Todos");
-    const [paginaActual, setPaginaActual] = useState(1);
 
     const controllerRef = useRef(null);
 
@@ -143,10 +147,7 @@ function Libros() {
                             <select
                                 id="categoria-filtro"
                                 value={categoriaFiltro}
-                                onChange={(e) => {
-                                    setCategoriaFiltro(e.target.value);
-                                    setPaginaActual(1);
-                                }}
+                                onChange={(e) => dispatch(setCategoriaFiltro(e.target.value))}
                                 className="rounded border border-gray-400 bg-white px-3 py-2 text-sm text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                             >
                                 {categorias.map((categoria) => (
@@ -176,7 +177,7 @@ function Libros() {
                             <div className="flex flex-wrap items-center gap-2">
                                 <button
                                     type="button"
-                                    onClick={() => setPaginaActual((prev) => Math.max(1, prev - 1))}
+                                    onClick={() => dispatch(setPaginaActual(Math.max(1, paginaSegura - 1)))}
                                     disabled={paginaSegura === 1}
                                     className="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                                 >
@@ -186,7 +187,7 @@ function Libros() {
                                     <button
                                         key={pagina}
                                         type="button"
-                                        onClick={() => setPaginaActual(pagina)}
+                                        onClick={() => dispatch(setPaginaActual(pagina))}
                                         aria-current={pagina === paginaSegura ? "page" : undefined}
                                         className={`rounded px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
                                             pagina === paginaSegura
@@ -199,7 +200,7 @@ function Libros() {
                                 ))}
                                 <button
                                     type="button"
-                                    onClick={() => setPaginaActual((prev) => Math.min(totalPaginas, prev + 1))}
+                                    onClick={() => dispatch(setPaginaActual(Math.min(totalPaginas, paginaSegura + 1)))}
                                     disabled={paginaSegura === totalPaginas}
                                     className="rounded bg-gray-200 px-3 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                                 >

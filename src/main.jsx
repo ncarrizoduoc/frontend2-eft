@@ -3,7 +3,9 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router'
 import { ApolloProvider } from '@apollo/client/react'
+import { Provider } from 'react-redux'
 import { apolloClient } from './graphql/client.js'
+import { store } from './store/store.js'
 
 async function iniciarAplicacion() {
 
@@ -27,11 +29,13 @@ async function iniciarAplicacion() {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 
   createRoot(document.getElementById("root")).render(
-    <ApolloProvider client={apolloClient}>
-      <BrowserRouter basename={basename}>
-        <App />
-      </BrowserRouter>
-    </ApolloProvider>
+    <Provider store={store}>
+      <ApolloProvider client={apolloClient}>
+        <BrowserRouter basename={basename}>
+          <App />
+        </BrowserRouter>
+      </ApolloProvider>
+    </Provider>
   );
 }
 
