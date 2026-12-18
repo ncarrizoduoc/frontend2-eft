@@ -8,7 +8,11 @@ describe('Biblioteca', () => {
     const prestamoUsuarioNombre = '[data-cy="prestamo-usuario-nombre"]'
     const unidadesDisponibles = '[data-cy="unidades-disponibles"]'
     const unidadesPrestadas = '[data-cy="unidades-prestadas"]'
+    const usuarioCards = '[data-cy="usuario-card"]'
+    const usuarioNombre = '[data-cy="usuario-nombre"]'
+    const enlaceUsuarioDetalle = '[data-cy="enlace-usuario-detalle"]'
     const inicioTitulo = '[data-cy="inicio-titulo"]'
+    const notFoundVolverInicio = '[data-cy="not-found-volver-inicio"]'
 
     it('carga las tarjetas de libros en /libros', () => {
         cy.visit('/libros')
@@ -76,5 +80,53 @@ describe('Biblioteca', () => {
         cy.contains('p', /^Cargando libros\.\.\.$/).should('be.visible')
         cy.get(libroCards).should('have.length', 10)
         cy.contains(libroTitulo, /^Crónicas Marcianas$/).should('be.visible')
+    })
+
+    it('permite paginar y filtrar libros por género en /libros', () => {
+        cy.visit('/libros')
+
+        // Avanzar a la página 2 y volver a la página 1
+        cy.get(libroCards).should('have.length', 10)
+        cy.contains('button', 'Siguiente').click()
+        cy.contains('p', /^Página 2 de 2$/).should('be.visible')
+        cy.get(libroCards).should('have.length', 2)
+
+        // Filtrar por Terror y verificar que reinicia a la página 1
+        cy.get('#categoria-filtro').select('Terror')
+        cy.contains('p', /^Página 1 de 1$/).should('be.visible')
+        cy.get(libroCards).should('have.length', 2)
+        cy.contains(libroTitulo, /^Dracula$/).should('be.visible')
+        cy.contains(libroTitulo, /^La Niebla$/).should('be.visible')
+    })
+
+    it('carga los usuarios en /usuarios y navega al detalle de un usuario con sus préstamos', () => {
+        cy.visit('/usuarios')
+
+        // Verifica que se carguen los 5 usuarios registrados
+        cy.get(usuarioCards).should('have.length', 5)
+
+        // Haz clic en "Ver detalle" de Carlos Muñoz
+        cy.contains(usuarioNombre, /^Carlos Muñoz$/)
+            .closest(usuarioCards)
+            .find(enlaceUsuarioDetalle)
+            .click()
+
+        // Verifica que la URL y la información del usuario y sus préstamos se muestren
+        cy.url().should('include', '/usuarios/44.444.444-4')
+        cy.contains('h1', /^Carlos Muñoz$/).should('be.visible')
+        cy.contains('Breve Historia de Chile').should('be.visible')
+        cy.contains('Cómo funciona la música').should('be.visible')
+    })
+
+    it('muestra un página comodín si se navega a una ruta no definida, con enlace al inicio', () => {
+        cy.visit('/noexiste')
+
+        cy.contains('p', 'Error 404')
+        cy.contains('h1', 'Página no encontrada')
+        cy.contains('p', 'La página que estás buscando no existe o se ha eliminado.')
+
+        cy.get(notFoundVolverInicio).should('be.visible').click()
+        cy.location('pathname').should('eq', '/frontend2-eft')
+        cy.contains(inicioTitulo, /^Bienvenido a LecturasParaTodos$/).should('be.visible')
     })
 })
