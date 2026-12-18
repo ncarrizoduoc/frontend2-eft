@@ -11,7 +11,7 @@ function NotFound() {
                 La página que estás buscando no existe o se ha eliminado.
             </p>
             <div className="mt-2">
-                <BotonLink texto="Volver al inicio" ruta="/" />
+                <BotonLink texto="Volver al inicio" ruta="/" data-cy="not-found-volver-inicio"/>
             </div>
         </section>
     );
