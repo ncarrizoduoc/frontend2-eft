@@ -2,6 +2,7 @@ import { http, graphql, HttpResponse, delay } from 'msw';
 import librosJson from '../data/libros.json';
 import prestamosJson from '../data/prestamos.json';
 import usuariosJson from '../data/usuarios.json';
+import { API_BASE_URL } from '../services/apiClient';
 import { GRAPHQL_ENDPOINT } from '../graphql/endpoint';
 
 const apiGraphql = graphql.link(GRAPHQL_ENDPOINT);
@@ -15,7 +16,7 @@ const libros = librosJson.flatMap((categoria) =>
 
 export const handlers = [
     // Endpoint para obtener los libros
-    http.get('/api/libros', async ({ request }) => {
+    http.get(`${API_BASE_URL}/libros`, async ({ request }) => {
         await delay(1000); // Esperar 1 segundo para simular espera
         const url = new URL(request.url);
         const error = url.searchParams.get('error');
@@ -31,7 +32,7 @@ export const handlers = [
     }),
 
     // Endpoint para obtener los usuarios
-    http.get('/api/usuarios', async ({ request }) => {
+    http.get(`${API_BASE_URL}/usuarios`, async ({ request }) => {
         await delay(1000); // Esperar 1 segundo para simular espera
         const url = new URL(request.url);
         const error = url.searchParams.get('error');
