@@ -36,13 +36,13 @@ function Libros() {
 
     const controllerRef = useRef(null);
 
-    const ejecutarCarga = useCallback((tipoError = "") => {
+    const ejecutarCarga = useCallback(() => {
         controllerRef.current?.abort();
 
         const controller = new AbortController();
         controllerRef.current = controller;
 
-        getLibros(tipoError, controller.signal)
+        getLibros(controller.signal)
             .then((data) => {
                 if (controllerRef.current === controller) {
                     setLibros(normalizarLibros(data));
@@ -63,10 +63,10 @@ function Libros() {
             });
     }, []);
 
-    const cargarLibros = useCallback((tipoError = "") => {
+    const cargarLibros = useCallback(() => {
         setCargando(true);
         setError("");
-        ejecutarCarga(tipoError);
+        ejecutarCarga();
     }, [ejecutarCarga]);
 
     useEffect(() => {

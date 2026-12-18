@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for src/services/entrenamientosService.js</title>
+    <title>Code coverage report for src/components/LibroCard.jsx</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../../prettify.css" />
     <link rel="stylesheet" href="../../base.css" />
@@ -30,20 +30,20 @@
             </select>
         </label>
 
-        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/services</a> entrenamientosService.js</h1>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/components</a> LibroCard.jsx</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>3/3</span>
+                <span class='fraction'>1/1</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>3/3</span>
+                <span class='fraction'>0/0</span>
             </div>
         
             
@@ -57,7 +57,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>3/3</span>
+                <span class='fraction'>1/1</span>
             </div>
         
             
@@ -92,50 +92,104 @@
 <a name='L16'></a><a href='#L16'>16</a>
 <a name='L17'></a><a href='#L17'>17</a>
 <a name='L18'></a><a href='#L18'>18</a>
-<a name='L19'></a><a href='#L19'>19</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">99x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">16x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">16x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { fetchJson } from "./apiClient";
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import BotonLink from './BotonLink'
 &nbsp;
-const ERROR_MESSAGES = {
-    404: "No se han encontrado entrenamientos",
-    500: "El servidor no responde",
-    network: "Error al cargar entrenamientos, intente más tarde.",
-};
+function LibroCard({ libro }) {
 &nbsp;
-export function getEntrenamientos(tipoError = "", signal) {
-    const path = tipoError
-        ? `/entrenamientos?error=${encodeURIComponent(tipoError)}`
-        : "/entrenamientos";
+    return (
+        &lt;div className="h-full bg-gray-100"&gt;
+            &lt;article className="flex h-full flex-col rounded border-2 border-gray-400 p-2"&gt;
+                &lt;div className="flex justify-center"&gt;
+                    &lt;div className="flex h-40 w-40 items-center justify-center bg-gray-100"&gt;
+                        &lt;img
+                            className="h-full w-full object-cover"
+                            src={libro.url}
+                            alt={`Imagen de ${libro.nombre}`}
+                        /&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
 &nbsp;
-    return fetchJson(path, {
-        signal,
-        errorMessages: ERROR_MESSAGES,
-    });
+                &lt;div className="flex flex-1 flex-col justify-between px-4 py-4"&gt;
+                    &lt;div&gt;
+                        &lt;p className="mb-2 w-full rounded bg-gray-200 px-2 py-1 text-sm text-gray-800"&gt;
+                            {libro.genero}
+                        &lt;/p&gt;
+                        &lt;p className="text-sm text-gray-500"&gt;ISBN {libro.isbn}&lt;/p&gt;
+                        &lt;p className="mb-2 text-xl font-bold"&gt;{libro.nombre}&lt;/p&gt;
+                        &lt;p className="mb-4 text-sm text-gray-700"&gt;{libro.autor}&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+&nbsp;
+                &lt;div className="mt-auto flex flex-col gap-2 px-4 pb-2"&gt;
+                    &lt;BotonLink texto="Ver detalle" ruta={`/libros/${libro.isbn}`} className="w-full" /&gt;
+                &lt;/div&gt;
+            &lt;/article&gt;
+        &lt;/div&gt;
+    )
 }
-&nbsp;</pre></td></tr></table></pre>
+&nbsp;
+export default LibroCard</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-14T08:31:22.632Z
+                at 2026-12-18T04:51:40.926Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

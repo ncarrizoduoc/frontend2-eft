@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">88.88% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>7/7</span>
+                <span class='fraction'>8/9</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>8/8</span>
+                <span class='fraction'>10/10</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">87.5% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>6/6</span>
+                <span class='fraction'>7/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>5/5</span>
+                <span class='fraction'>6/6</span>
             </div>
         
             
@@ -124,7 +124,12 @@
 <a name='L48'></a><a href='#L48'>48</a>
 <a name='L49'></a><a href='#L49'>49</a>
 <a name='L50'></a><a href='#L50'>50</a>
-<a name='L51'></a><a href='#L51'>51</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -168,6 +173,11 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -176,7 +186,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import logo from "../assets/img/fitness-logo.svg"
+import logo from "../assets/img/book-logo.svg"
 &nbsp;
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false)
@@ -191,7 +201,7 @@ function Navbar() {
                         width="30"
                         height="30"
                     /&gt;
-                    &lt;span&gt;TotalFit&lt;/span&gt;
+                    &lt;span&gt;LecturasParaTodos&lt;/span&gt;
                 &lt;/Link&gt;
                 &lt;button
                     className="inline-flex size-10 items-center justify-center rounded text-gray-700 hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 lg:hidden"
@@ -208,13 +218,18 @@ function Navbar() {
                 &lt;div id="navbar-menu" className={`${isOpen ? 'block' : 'hidden'} w-full pt-3 lg:block lg:w-auto lg:pt-0`}&gt;
                     &lt;ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2"&gt;
                         &lt;li&gt;
-                            &lt;NavLink to="/" end onClick={() =&gt; setIsOpen(false)} className={({ isActive }) =&gt; `block rounded px-3 py-2 ${isActive ? 'bg-gray-700 text-white' : 'text-gray-800 hover:bg-gray-200'}`}&gt;
+                            &lt;NavLink to="/" end <span class="fstat-no" title="function not covered" >onClick={() =&gt; <span class="cstat-no" title="statement not covered" >s</span>etIsOpen(false)} c</span>lassName={({ isActive }) =&gt; `block rounded px-3 py-2 ${isActive ? 'bg-gray-700 text-white' : 'text-gray-800 hover:bg-gray-200'}`}&gt;
                                 Inicio
                             &lt;/NavLink&gt;
                         &lt;/li&gt;
                         &lt;li&gt;
-                            &lt;NavLink to="/entrenamientos" end onClick={() =&gt; setIsOpen(false)} className={({ isActive }) =&gt; `block rounded px-3 py-2 ${isActive ? 'bg-gray-700 text-white' : 'text-gray-800 hover:bg-gray-200'}`}&gt;
-                                Entrenamientos
+                            &lt;NavLink to="/libros" end onClick={() =&gt; setIsOpen(false)} className={({ isActive }) =&gt; `block rounded px-3 py-2 ${isActive ? 'bg-gray-700 text-white' : 'text-gray-800 hover:bg-gray-200'}`}&gt;
+                                Libros
+                            &lt;/NavLink&gt;
+                        &lt;/li&gt;
+                        &lt;li&gt;
+                            &lt;NavLink to="/usuarios" end onClick={() =&gt; setIsOpen(false)} className={({ isActive }) =&gt; `block rounded px-3 py-2 ${isActive ? 'bg-gray-700 text-white' : 'text-gray-800 hover:bg-gray-200'}`}&gt;
+                                Usuarios
                             &lt;/NavLink&gt;
                         &lt;/li&gt;
                     &lt;/ul&gt;
@@ -231,7 +246,7 @@ export default Navbar</pre></td></tr></table></pre>
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-14T08:31:22.632Z
+                at 2026-12-18T04:51:40.926Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

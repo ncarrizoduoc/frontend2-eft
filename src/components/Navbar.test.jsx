@@ -17,10 +17,15 @@ describe('Navbar', () => {
         expect(inicioLink).toBeInTheDocument()
         expect(inicioLink).toHaveAttribute('href', '/')
 
-        // Verificar link de la página de destinos
-        const destinosLink = screen.getByRole('link', { name: 'Entrenamientos' })
-        expect(destinosLink).toBeInTheDocument()
-        expect(destinosLink).toHaveAttribute('href', '/entrenamientos')
+        // Verificar link de la página de libros
+        const librosLink = screen.getByRole('link', { name: 'Libros' })
+        expect(librosLink).toBeInTheDocument()
+        expect(librosLink).toHaveAttribute('href', '/libros')
+
+        // Verificar link de la página de usuarios
+        const usuariosLink = screen.getByRole('link', { name: 'Usuarios' })
+        expect(usuariosLink).toBeInTheDocument()
+        expect(usuariosLink).toHaveAttribute('href', '/usuarios')
     })
 
     test('inicia cerrado y se expande y contrae al presionar el botón en pantallas pequeñas', async () => {
@@ -65,19 +70,19 @@ describe('Navbar', () => {
         const toggleButton = screen.getByRole('button', { name: 'Alternar navegación' })
         const menu = document.getElementById(toggleButton.getAttribute('aria-controls'))
 
-        // Abrir y hacer clic en "Entrenamientos"
+        // Abrir y hacer clic en "Libros"
         await user.click(toggleButton)
         expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
 
-        await user.click(screen.getByRole('link', { name: 'Entrenamientos' }))
+        await user.click(screen.getByRole('link', { name: 'Libros' }))
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
         expect(menu).toHaveClass('hidden')
 
-        // Abrir y hacer clic en "Inicio"
+        // Abrir y hacer clic en "Usuarios"
         await user.click(toggleButton)
         expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
 
-        await user.click(screen.getByRole('link', { name: 'Inicio' }))
+        await user.click(screen.getByRole('link', { name: 'Usuarios' }))
         expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
         expect(menu).toHaveClass('hidden')
     })

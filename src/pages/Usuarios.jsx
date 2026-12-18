@@ -13,13 +13,13 @@ function Usuarios() {
 
     const controllerRef = useRef(null);
 
-    const ejecutarCarga = useCallback((tipoError = "") => {
+    const ejecutarCarga = useCallback(() => {
         controllerRef.current?.abort();
 
         const controller = new AbortController();
         controllerRef.current = controller;
 
-        getUsuarios(tipoError, controller.signal)
+        getUsuarios(controller.signal)
             .then((data) => {
                 if (controllerRef.current === controller) {
                     setUsuarios(Array.isArray(data) ? data : []);
@@ -40,10 +40,10 @@ function Usuarios() {
             });
     }, []);
 
-    const cargarUsuarios = useCallback((tipoError = "") => {
+    const cargarUsuarios = useCallback(() => {
         setCargando(true);
         setError("");
-        ejecutarCarga(tipoError);
+        ejecutarCarga();
     }, [ejecutarCarga]);
 
     useEffect(() => {

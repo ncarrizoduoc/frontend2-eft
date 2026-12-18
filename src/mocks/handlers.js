@@ -6,6 +6,8 @@ import { API_BASE_URL } from '../services/apiClient';
 import { GRAPHQL_ENDPOINT } from '../graphql/endpoint';
 
 const apiGraphql = graphql.link(GRAPHQL_ENDPOINT);
+// Tiempo de delay según entorno (despliegue vs prueba). No hay delay en pruebas
+const MOCK_DELAY_MS = import.meta.env.MODE === 'test' ? 0 : 1000;
 
 const libros = librosJson.flatMap((categoria) =>
     categoria.productos.map((producto) => ({
@@ -16,50 +18,19 @@ const libros = librosJson.flatMap((categoria) =>
 
 export const handlers = [
     // Endpoint para obtener los libros
-    http.get(`${API_BASE_URL}/libros`, async ({ request }) => {
-        await delay(1000); // Esperar 1 segundo para simular espera
-        const url = new URL(request.url);
-        const error = url.searchParams.get('error');
-
-        if (error === "404") {
-            return HttpResponse.json({ message: "Not found" }, { status: 404 })
-
-        } else if (error === "500") {
-            return HttpResponse.json({ message: "Internal Server Error" }, { status: 500 })
-        }
-
+    http.get(`${API_BASE_URL}/libros`, async () => {
+        await delay(MOCK_DELAY_MS); // Esperar 1 segundo para simular espera
         return HttpResponse.json(libros);
     }),
 
     // Endpoint para obtener los usuarios
-    http.get(`${API_BASE_URL}/usuarios`, async ({ request }) => {
-        await delay(1000); // Esperar 1 segundo para simular espera
-        const url = new URL(request.url);
-        const error = url.searchParams.get('error');
-
-        if (error === "404") {
-            return HttpResponse.json({ message: "Not found" }, { status: 404 })
-
-        } else if (error === "500") {
-            return HttpResponse.json({ message: "Internal Server Error" }, { status: 500 })
-        }
-
+    http.get(`${API_BASE_URL}/usuarios`, async () => {
+        await delay(MOCK_DELAY_MS); // Esperar 1 segundo para simular espera
         return HttpResponse.json(usuariosJson);
     }),
 
     apiGraphql.query("ObtenerLibro", async ({ variables }) => {
-        await delay(1000);
-
-        if (variables?.simularError) {
-            return HttpResponse.json({
-                errors: [
-                    {
-                        message: "No se pudo obtener información del libro buscado.",
-                        extensions: { code: "ERROR_SIMULADO" },
-                    },
-                ],
-            }, { status: 404 });
-        }
+        await delay(MOCK_DELAY_MS);
 
         const libro = libros.find(
             (item) => String(item.isbn) === String(variables?.isbn)
@@ -91,18 +62,7 @@ export const handlers = [
     }),
 
     apiGraphql.query("ObtenerUsuario", async ({ variables }) => {
-        await delay(1000);
-
-        if (variables?.simularError) {
-            return HttpResponse.json({
-                errors: [
-                    {
-                        message: "No se pudo obtener información del usuario buscado.",
-                        extensions: { code: "ERROR_SIMULADO" },
-                    },
-                ],
-            }, { status: 404 });
-        }
+        await delay(MOCK_DELAY_MS);
 
         const usuario = usuariosJson.find(
             (item) => String(item.rut) === String(variables?.rut)

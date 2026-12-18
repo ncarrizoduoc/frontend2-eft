@@ -1,8 +1,8 @@
 import { gql } from "@apollo/client";
 
 export const OBTENER_LIBRO = gql`
-  query ObtenerLibro($isbn: String!, $simularError: Boolean = false) {
-    libro(isbn: $isbn, simularError: $simularError) {
+  query ObtenerLibro($isbn: String!) {
+    libro(isbn: $isbn) {
       isbn
       nombre
       autor
@@ -27,8 +27,8 @@ export const OBTENER_LIBRO = gql`
 `;
 
 export const OBTENER_USUARIO = gql`
-  query ObtenerUsuario($rut: String!, $simularError: Boolean = false) {
-    usuario(rut: $rut, simularError: $simularError) {
+  query ObtenerUsuario($rut: String!) {
+    usuario(rut: $rut) {
       rut
       nombre
       email

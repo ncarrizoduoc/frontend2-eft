@@ -6,12 +6,8 @@ const ERROR_MESSAGES = {
     network: "Error al cargar usuarios, intente más tarde.",
 };
 
-export function getUsuarios(tipoError = "", signal) {
-    const path = tipoError
-        ? `/usuarios?error=${encodeURIComponent(tipoError)}`
-        : "/usuarios";
-
-    return fetchJson(path, {
+export function getUsuarios(signal) {
+    return fetchJson("/usuarios", {
         signal,
         errorMessages: ERROR_MESSAGES,
     });

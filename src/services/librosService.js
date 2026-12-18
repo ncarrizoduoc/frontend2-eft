@@ -6,12 +6,8 @@ const ERROR_MESSAGES = {
     network: "Error al cargar libros, intente más tarde.",
 };
 
-export function getLibros(tipoError = "", signal) {
-    const path = tipoError
-        ? `/libros?error=${encodeURIComponent(tipoError)}`
-        : "/libros";
-
-    return fetchJson(path, {
+export function getLibros(signal) {
+    return fetchJson("/libros", {
         signal,
         errorMessages: ERROR_MESSAGES,
     });

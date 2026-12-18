@@ -1,4 +1,4 @@
-import { useParams, useSearchParams } from "react-router";
+import { useParams } from "react-router";
 import { OBTENER_USUARIO } from "../graphql/operaciones";
 import { useQuery } from "@apollo/client/react";
 import BotonLink from "../components/BotonLink";
@@ -8,11 +8,9 @@ import PrestamoLibroCard from "../components/PrestamoLibroCard";
 
 function UsuarioDetalle() {
     const { rut } = useParams();
-    const [searchParams, setSearchParams] = useSearchParams();
-    const simularError = searchParams.get("error") === "graphql";
 
     const { data, loading, error, refetch } = useQuery(OBTENER_USUARIO, {
-        variables: { rut, simularError }
+        variables: { rut }
     });
 
     const usuario = data?.usuario;
@@ -23,12 +21,7 @@ function UsuarioDetalle() {
             <div className="flex flex-col md:flex-row gap-4 items-start">
                 <BotonLink texto="Volver a Usuarios" ruta="/usuarios" />
                 <button
-                    onClick={() => {
-                        setSearchParams({});
-                        if (!simularError) {
-                            refetch({ rut, simularError: false });
-                        }
-                    }}
+                    onClick={() => refetch({ rut })}
                     disabled={loading}
                     className="inline-flex items-center rounded bg-gray-200 px-3 py-2 text-gray-900 font-semibold hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                 >

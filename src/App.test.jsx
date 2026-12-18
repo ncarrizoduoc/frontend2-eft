@@ -16,11 +16,11 @@ describe('App', () => {
         expect(screen.getByRole('contentinfo')).toBeInTheDocument()
 
         expect(
-            screen.getByRole('heading', { level: 1, name: 'Bienvenido a TotalFit' })
+            screen.getByRole('heading', { level: 1, name: 'Bienvenido a LecturasParaTodos' })
         ).toBeInTheDocument()
-        expect(screen.getByRole('link', { name: 'Explorar entrenamientos' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: 'Explorar libros' })).toHaveAttribute(
             'href',
-            '/entrenamientos'
+            '/libros'
         )
     })
 })

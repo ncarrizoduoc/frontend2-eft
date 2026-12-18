@@ -11,7 +11,7 @@ describe('Footer', () => {
         // Secciones principales
         expect(screen.getByRole('heading', { level: 4, name: 'Datos de contacto' })).toBeInTheDocument()
         expect(screen.getByText('Teléfono: (+56) 9 9999 9999')).toBeInTheDocument()
-        expect(screen.getByText('Correo: contacto@totalfit.cl')).toBeInTheDocument()
+        expect(screen.getByText('Correo: contacto@lecturasparatodos.cl')).toBeInTheDocument()
 
         expect(screen.getByRole('heading', { level: 4, name: 'Horario de atención' })).toBeInTheDocument()
         expect(screen.getByText('Lun a dom: 09:00 a 21:00')).toBeInTheDocument()
@@ -37,6 +37,6 @@ describe('Footer', () => {
         })
 
         // Texto de derechos reservados
-        expect(screen.getByText('@LecturaParaTodos. Todos los derechos reservados')).toBeInTheDocument()
+        expect(screen.getByText('@LecturasParaTodos. Todos los derechos reservados')).toBeInTheDocument()
     })
 })
