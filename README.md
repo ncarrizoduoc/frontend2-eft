@@ -4,7 +4,7 @@ El presente proyecto corresponde a una página para una biblioteca. En ella se p
 
 ## Herramientas utilizadas
 
-El proyecto se construyó usando React (con Vite). En él se utilizan llamadas **REST** (simuladas con MSW) para obtener información de los libros en la página `/libros` y la información de usuarios en la página `/usuarios`. Por otra parte, se utiliza **GraphQL** para obtener información detallada de cada libro y usuario, respectivamente.
+El proyecto se construyó usando React (con Vite). En él se utilizan llamadas HTTP hacia endpoints de una **API REST** (con respuestas simuladas con **MSW**) para obtener información de los libros en la página `/libros` y la información de usuarios en la página `/usuarios`. Con **MSW** también se simulan respuestas a consultas **GraphQL** para obtener información detallada de cada libro y usuario, respectivamente.
 
 Otras herramientas utilizadas:
 - **React Router**: Para configurar la navegación entre páginas.
