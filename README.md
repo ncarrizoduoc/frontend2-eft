@@ -26,4 +26,4 @@ Se puede desplegar la página en un servidor local usando el comando `npm run de
 
 Para ejecutar las pruebas, se pueden usar los siguientes comandos, definidos en **package.json**:
 - `npm run test:coverage` -> Ejecuta las pruebas unitarias con Vitest y genera el informe de cobertura.
-- `npm run cy:run:servidor` -> Ejecuta las pruebas E2E, levantando un servidor para simular mocks durante las pruebas.
+- `npm run cy:coverage` -> Ejecuta las pruebas E2E, levantando un servidor para simular mocks durante las pruebas. Genera un informe de cobertura de las pruebas E2E y lo guarda en `coverage-e2e`
