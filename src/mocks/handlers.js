@@ -29,6 +29,7 @@ export const handlers = [
         return HttpResponse.json(usuariosJson);
     }),
 
+    // Consulta GraphQL para obtener información detallada de libro (y usuarios con préstamo)
     apiGraphql.query("ObtenerLibro", async ({ variables }) => {
         await delay(MOCK_DELAY_MS);
 
@@ -61,6 +62,7 @@ export const handlers = [
         });
     }),
 
+    // Consulta GraphQL para obtener información detallada de usuario (y libros prestados)
     apiGraphql.query("ObtenerUsuario", async ({ variables }) => {
         await delay(MOCK_DELAY_MS);
 
